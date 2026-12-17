@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#09030b">
+<title>A Little Surprise For You ❤️</title>
+<style>
+:root{--pink:#ff269b;--hot:#ff4db2;--pale:#ffd2ec;--bg:#08040b;--panel:#170b19;--white:#fff8fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 0%,#50133f 0,transparent 48%),radial-gradient(circle at 0 80%,#30102b 0,transparent 30%),var(--bg);overflow-x:hidden}
+body:before{content:'♥  ✦  ♡  ✦  ♥';position:fixed;inset:0;display:flex;align-items:center;justify-content:space-around;color:#ff6fbd22;font-size:clamp(22px,5vw,56px);letter-spacing:18px;pointer-events:none;z-index:-1}
+.wrap{width:min(850px,94%);margin:auto}.top{text-align:center;padding:26px 0 12px}.tag{display:inline-block;border:1px solid #ff75c5;border-radius:30px;padding:8px 16px;color:#ffd1eb;background:#ff269b16;font-size:.82rem;letter-spacing:.5px}.top h1{font-size:clamp(2rem,7vw,3.5rem);margin:14px 0 7px;text-shadow:0 0 22px #ff269b77}.top h1 span{color:var(--pink)}.top p{margin:0;color:#e7bfd7;font-size:.98rem}
+.stage{margin:20px auto 18px;padding:12px;border:1px solid #ff4db2;border-radius:25px;background:linear-gradient(145deg,#251025,#100711);box-shadow:0 0 30px #ff269b35,0 18px 55px #0009}.frame{position:relative;min-height:280px;display:grid;place-items:center;border-radius:16px;overflow:hidden;background:#050306}.frame img{display:block;width:100%;max-height:72vh;object-fit:contain}.shine{position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff16;border-radius:16px}.caption{padding:14px 8px 4px;text-align:center}.caption h2{margin:0 0 5px;font-size:1.12rem;color:#ffb4dc}.caption p{margin:0;color:#dfc4d5;font-size:.88rem}.controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:999px;padding:12px 22px;font-size:.95rem;font-weight:800;cursor:pointer;color:white;background:linear-gradient(100deg,#ff168f,#b50b70);box-shadow:0 5px 22px #ff168f55}.btn.secondary{background:#ffffff0b;border:1px solid #a74b83;box-shadow:none}.btn:disabled{opacity:.35;cursor:not-allowed}.count{color:#ffc6e5;font-size:.9rem;min-width:60px;text-align:center}.dots{display:flex;justify-content:center;gap:8px;margin:8px 0 22px}.dot{width:8px;height:8px;border-radius:50%;border:0;background:#77415f;padding:0;cursor:pointer}.dot.active{background:#ff57b7;box-shadow:0 0 12px #ff57b7;width:22px;border-radius:9px}.ending{text-align:center;padding:8px 0 34px;color:#ffd2eb}.ending strong{color:#ff68bb}.hidden{display:none!important}.start{max-width:590px;margin:32px auto 18px;text-align:center;padding:30px 22px;border:1px solid #b82c7f;border-radius:24px;background:#1a0a1bde;box-shadow:0 0 35px #ff168f22}.start h2{font-size:1.8rem;margin:0 0 10px}.start p{color:#e7bfd7;line-height:1.7}.footer{text-align:center;color:#bd91ae;font-size:.8rem;padding:0 0 24px}
+@media(max-width:520px){.stage{padding:7px;border-radius:18px}.frame img{max-height:67vh}.btn{padding:11px 18px}.top{padding-top:20px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><span class="tag">A SMALL SURPRISE, MADE WITH LOVE ♡</span><h1>Just For <span>You</span> 💗</h1><p>Har picture ke saath ek choti si feeling...</p></header>
+<section id="welcome" class="start"><h2>Assalamualaikum ❤️</h2><p>Maine tumhare liye kuch pictures ek jagah sajayi hain. Aaram se dekho... har slide tumhare liye hai. 🥺</p><button class="btn" id="begin">Surprise Dekho ✨</button></section>
+<section id="showcase" class="hidden" aria-live="polite"><div class="stage"><div class="frame"><img id="slideImage" src="images/01-assalamualaikum-bubu.jpg" alt="Surprise picture 1"><div class="shine"></div></div><div class="caption"><h2 id="slideTitle"></h2><p id="slideSubtitle"></p></div></div><div class="controls"><button class="btn secondary" id="prev">← Previous</button><span class="count" id="count">1 / 7</span><button class="btn" id="next">Next →</button></div><div class="dots" id="dots" aria-label="Choose a picture"></div></section>
+<section id="ending" class="ending hidden"><h2>Bas, itna sa surprise tha... 💞</h2><p><strong>Tumhari smile</strong> hi is surprise ka sabse pyara hissa hai. ❤️</p><button class="btn secondary" id="again">Dobara Dekho ↺</button></section>
+<footer class="footer">Made with care ♥ Just for you</footer>
+</main>
+<script>
+const slides=[
+ {src:'images/01-assalamualaikum-bubu.jpg',title:'01 · Assalamualaikum Bubu',sub:'Pehli picture — ek pyari si hello ❤️'},
+ {src:'images/02-welcome-madam.jpg',title:'02 · Welcome Madam',sub:'Aap ke liye ek cute welcome 🥰'},
+ {src:'images/03-ajao-meri-jan.jpg',title:'03 · Ajao Meri Jan',sub:'Thori si shararat, thora sa pyaar 💗'},
+ {src:'images/04-khayal-rakhna.jpg',title:'04 · Khayal Rakhna',sub:'Apna khayal bhi rakha karo 🥺'},
+ {src:'images/05-many-apko-dakha.jpg',title:'05 · Many Apko Dakha',sub:'Yeh wali edit bhi aap ke naam ✨'},
+ {src:'images/06-couple-edit.jpg',title:'06 · Super Cute Couple',sub:'Ek special si couple edit 💞'},
+ {src:'images/07-ab-bas-karo-last.jpg',title:'07 · Ab Bas Karo',sub:'Aur yeh hai aakhri picture — meri taraf se chota sa surprise ❤️'}
+];
+let current=0;
+const $=id=>document.getElementById(id);
+function render(){const s=slides[current];$('slideImage').src=s.src;$('slideImage').alt=s.title;$('slideTitle').textContent=s.title;$('slideSubtitle').textContent=s.sub;$('count').textContent=`${current+1} / ${slides.length}`;$('prev').disabled=current===0;$('next').textContent=current===slides.length-1?'Finish ❤️':'Next →';$('dots').innerHTML='';slides.forEach((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===current?' active':'');b.setAttribute('aria-label',`Show picture ${i+1}`);b.onclick=()=>{current=i;render()};$('dots').appendChild(b)});}
+$('begin').onclick=()=>{$('welcome').classList.add('hidden');$('showcase').classList.remove('hidden');current=0;render()};
+$('prev').onclick=()=>{if(current>0){current--;render()}};
+$('next').onclick=()=>{if(current<slides.length-1){current++;render()}else{$('showcase').classList.add('hidden');$('ending').classList.remove('hidden')}};
+$('again').onclick=()=>{$('ending').classList.add('hidden');$('showcase').classList.remove('hidden');current=0;render()};
+</script></body></html>
